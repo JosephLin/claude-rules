@@ -10,7 +10,9 @@ better models.
   whenever I like, often while testing. Main investigates each one and discusses it
   with me until the what and the why are settled. Then it starts the task at once,
   without waiting for my go. It hands the task to the session already working on
-  that issue, or starts a new task session. Main never implements.
+  that issue, or starts a new task session; a follow-up in the same area goes back to
+  the session that built it, so don't archive that session while its area is active.
+  Main never implements.
 - **The queue is `TASKS.md`, committed on the integration branch; main is its only
   writer.** Notes go in when they arrive. Each entry has its area, status (being
   defined, queued, active, waiting on me, done), session and PR, plus any open
@@ -20,12 +22,22 @@ better models.
 - **Task sessions run hands-off.** Each one works from a brief that stands alone:
   the goal and why, what "done" means, and how to check it. A task session asks only
   when it needs me: in its own session, with its PR marked as waiting on me.
+- **Build the smallest version first.** A brief gives the goal, what done means and
+  three to five constraints; the session judges the edge cases. Main doesn't grow
+  scope through recommended options: I ask for more once I've used the small one.
 - **Main tells me what needs me and links to it.** It doesn't relay conversations.
   Status comes from the repo, not from session summaries.
 - **Nobody grades their own work.** A reviewer with fresh context checks the result
   against the brief, rerunning the checks and reading the diff itself rather than
   trusting the session's report, ideally on the running app, and leaves its findings
-  on the PR. Any change to tests or checks gets flagged.
+  on the PR. Any change to tests or checks gets flagged. Review is tiered: a full
+  fresh review on the main model for schema, deletes, sync, spending and credentials;
+  a cheaper-model review, or main reading the diff, for the rest. The author fixes,
+  the reviewer re-checks exactly once, and main merges. Reviewers rank findings by
+  how likely they are for this project's real use; a rare race is a note, not a
+  blocker.
+- **Copy by exception.** I approve strings that make a claim (cost, deleting,
+  sending data, health advice); the rest follow the project's style.
 - **Polish runs as a loop, reviewed per round.** For many small tweaks, one
   long-lived session takes my notes directly. After each tweak it rebuilds the test
   build on real data for me, commits, and skips review. When I say the round is
@@ -59,3 +71,8 @@ better models.
   than a few, and let me choose when it's large. Use a cheaper model or lower effort
   for read-and-report and mechanical edits (Haiku costs about 1/40 of Opus), and the
   main model for judgment.
+- **Keep contexts small.** Most spend is re-reading context on every call (about 60% on
+  plant-care, 2026-11-12). Filter build and test output, read diffs rather than whole
+  files, run the narrowest tests per pass and the full suite once before merge, and
+  start a fresh session rather than let one grow past about 150k tokens. A project's
+  `CLAUDE.md` stays under about 15 KB, with feature specs in `docs/`, read on demand.
